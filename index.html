@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="pt-br">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anatomia Conectada</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&amp;family=Rajdhani:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .app-wrapper {
+            width: 100%;
+            min-height: 100%;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 50%, #16213e 100%);
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .app-wrapper {
+                padding: 1rem 0.5rem;
+                gap: 1rem;
+            }
+        }
+
+        /* Grid animado de fundo */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Partículas flutuantes */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.4) 0%, rgba(255, 0, 255, 0.2) 100%);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100%) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100%) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        /* Título com efeito neon flutuante */
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin: 0;
+            text-align: center;
+            color: #00ffff;
+            text-shadow: 
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #00ffff,
+                0 0 40px #0099ff,
+                0 0 70px #0099ff,
+                0 0 80px #0099ff,
+                0 0 100px #0099ff;
+            animation: neonPulse 2s ease-in-out infinite alternate, float-title 3s ease-in-out infinite;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        @keyframes neonPulse {
+            from {
+                text-shadow: 
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 40px #0099ff,
+                    0 0 70px #0099ff;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 40px #00ffff,
+                    0 0 50px #0099ff,
+                    0 0 80px #0099ff,
+                    0 0 90px #0099ff,
+                    0 0 120px #0099ff;
+            }
+        }
+
+        @keyframes float-title {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+        }
+
+        .instructions {
+            color: #ff00ff;
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 800px;
+            font-weight: 600;
+            text-shadow: 
+                0 0 10px #ff00ff,
+                0 0 20px #ff00ff;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .instructions {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+        }
+
+        /* Container do jogo com borda neon */
+        #game-container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: 700px;
+            background: rgba(10, 14, 39, 0.8);
+            border: 3px solid #00ffff;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: 
+                0 0 20px #00ffff,
+                0 0 40px #00ffff,
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            #game-container {
+                height: 600px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #game-container {
+                height: 500px;
+                border-width: 2px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #game-container {
+                height: 450px;
+            }
+        }
+
+        #connector-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Nós com design futurista */
+        .node {
+            position: absolute;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s ease;
+            z-index: 2;
+            font-size: 0.75rem;
+            line-height: 1.3;
+            border: 2px solid;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .node:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .node {
+                padding: 8px 12px;
+                font-size: 0.65rem;
+                border-width: 2px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .node {
+                padding: 6px 8px;
+                font-size: 0.6rem;
+            }
+        }
+
+        .node.central {
+            background: linear-gradient(135deg, #ff0080, #7928ca);
+            color: #ffffff;
+            width: 160px;
+            border-color: #ff0080;
+            box-shadow: 
+                0 0 15px #ff0080,
+                0 0 25px #ff0080,
+                inset 0 0 10px rgba(255, 0, 128, 0.3);
+        }
+
+        .node.central:hover {
+            box-shadow: 
+                0 0 25px #ff0080,
+                0 0 40px #ff0080,
+                inset 0 0 15px rgba(255, 0, 128, 0.5);
+        }
+
+        .node.satellite {
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            color: #0a0e27;
+            width: 220px;
+            border-color: #00d4ff;
+            box-shadow: 
+                0 0 15px #00d4ff,
+                0 0 25px #00d4ff,
+                inset 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .node.satellite:hover {
+            box-shadow: 
+                0 0 25px #00d4ff,
+                0 0 40px #00d4ff,
+                inset 0 0 15px rgba(0, 212, 255, 0.5);
+        }
+
+        .node.root {
+            background: linear-gradient(135deg, #ffaa00, #ff6600);
+            color: #0a0e27;
+            width: 200px;
+            border-color: #ffaa00;
+            box-shadow: 
+                0 0 20px #ffaa00,
+                0 0 35px #ffaa00,
+                inset 0 0 15px rgba(255, 170, 0, 0.4);
+            font-size: 0.9rem;
+            font-weight: 900;
+        }
+
+        .node.root:hover {
+            box-shadow: 
+                0 0 30px #ffaa00,
+                0 0 50px #ffaa00,
+                inset 0 0 20px rgba(255, 170, 0, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .node.central {
+                width: 100px;
+                min-height: 35px;
+            }
+
+            .node.satellite {
+                width: 150px;
+                min-height: 40px;
+            }
+
+            .node.root {
+                width: 120px;
+                font-size: 0.75rem;
+                min-height: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .node.central {
+                width: 85px;
+            }
+
+            .node.satellite {
+                width: 130px;
+            }
+
+            .node.root {
+                width: 100px;
+            }
+        }
+
+        .node.connected {
+            background: linear-gradient(135deg, #00ff88, #00cc66);
+            border-color: #00ff88;
+            box-shadow: 
+                0 0 20px #00ff88,
+                0 0 35px #00ff88,
+                inset 0 0 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .node.incorrect {
+            background: linear-gradient(135deg, #ff3366, #cc0044);
+            border-color: #ff3366;
+            box-shadow: 
+                0 0 20px #ff3366,
+                0 0 35px #ff3366,
+                inset 0 0 15px rgba(255, 51, 102, 0.4);
+        }
+
+        /* Controles com botões neon */
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                gap: 1rem;
+                width: 100%;
+                padding: 0 1rem;
+            }
+        }
+
+        button {
+            background: linear-gradient(135deg, #00ffff, #0099ff);
+            color: #0a0e27;
+            border: 3px solid #00ffff;
+            padding: 1rem 3rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 0 20px #00ffff,
+                0 0 40px #00ffff,
+                inset 0 0 10px rgba(0, 255, 255, 0.3);
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            button {
+                padding: 0.8rem 2rem;
+                font-size: 1.1rem;
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #0099ff, #00ffff);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 0 30px #00ffff,
+                0 0 60px #00ffff,
+                inset 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0) scale(1);
+        }
+
+        #score-display {
+            color: #ff00ff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+            background: rgba(10, 14, 39, 0.8);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 3px solid #ff00ff;
+            text-shadow: 
+                0 0 10px #ff00ff,
+                0 0 20px #ff00ff;
+            box-shadow: 
+                0 0 20px #ff00ff,
+                0 0 40px #ff00ff,
+                inset 0 0 10px rgba(255, 0, 255, 0.2);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            #score-display {
+                font-size: 1.2rem;
+                padding: 0.8rem 1.5rem;
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+
+        /* Linhas de conexão com efeito neon */
+        .connection-line {
+            stroke: #00ffff;
+            stroke-width: 5;
+            fill: none;
+            opacity: 1;
+            filter: drop-shadow(0 0 10px #00ffff) drop-shadow(0 0 20px #00ffff);
+        }
+
+        .connection-line.correct {
+            stroke: #00ff88;
+            stroke-width: 6;
+            opacity: 1;
+            filter: drop-shadow(0 0 15px #00ff88) drop-shadow(0 0 25px #00ff88);
+        }
+
+        .connection-line.incorrect {
+            stroke: #ff3366;
+            stroke-width: 6;
+            opacity: 1;
+            filter: drop-shadow(0 0 15px #ff3366) drop-shadow(0 0 25px #ff3366);
+        }
+
+        /* Chatbot com estilo futurista */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .chatbot-container {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        .chatbot-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff00ff, #7928ca);
+            border: 3px solid #ff00ff;
+            box-shadow: 
+                0 0 20px #ff00ff,
+                0 0 40px #ff00ff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: float-bot 3s ease-in-out infinite;
+            position: relative;
+            padding: 0;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.15);
+            box-shadow: 
+                0 0 30px #ff00ff,
+                0 0 60px #ff00ff;
+        }
+
+        @keyframes float-bot {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .chatbot-button {
+                width: 65px;
+                height: 65px;
+            }
+        }
+
+        .robot-face {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .robot-eyes {
+            display: flex;
+            gap: 15px;
+        }
+
+        .robot-eye {
+            width: 12px;
+            height: 12px;
+            background: #00ffff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ffff;
+            animation: blink 4s infinite;
+        }
+
+        @keyframes blink {
+            0%, 48%, 52%, 100% {
+                transform: scaleY(1);
+            }
+            50% {
+                transform: scaleY(0.1);
+            }
+        }
+
+        .robot-mouth {
+            width: 25px;
+            height: 3px;
+            background: #00ffff;
+            border-radius: 2px;
+            margin-top: 3px;
+            box-shadow: 0 0 5px #00ffff;
+        }
+
+        .robot-antenna {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 15px;
+            background: #ff00ff;
+            box-shadow: 0 0 5px #ff00ff;
+        }
+
+        .robot-antenna::after {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: #00ffff;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #00ffff;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                box-shadow: 0 0 15px #00ffff;
+            }
+            50% {
+                opacity: 0.5;
+                box-shadow: 0 0 5px #00ffff;
+            }
+        }
+
+        .chatbot-bubble {
+            position: absolute;
+            bottom: 100px;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 
+                0 0 20px #00ffff,
+                0 0 40px #00ffff,
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+            max-width: 320px;
+            opacity: 0;
+            transform: translateY(20px) scale(0.8);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            border: 2px solid #00ffff;
+        }
+
+        .chatbot-bubble.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: all;
+        }
+
+        .bubble-arrow {
+            position: absolute;
+            bottom: -10px;
+            right: 30px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid #00ffff;
+        }
+
+        .bubble-content {
+            color: #00ffff;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .bubble-title {
+            color: #ff00ff;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 0 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 0 0 10px #ff00ff;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .bubble-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 28px;
+            height: 28px;
+            border: 2px solid #ff00ff;
+            background: rgba(255, 0, 255, 0.2);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #ff00ff;
+            transition: all 0.3s ease;
+            padding: 0;
+            box-shadow: 0 0 10px #ff00ff;
+        }
+
+        .bubble-close:hover {
+            background: rgba(255, 0, 255, 0.4);
+            transform: rotate(90deg);
+            box-shadow: 0 0 20px #ff00ff;
+        }
+
+        @media (max-width: 768px) {
+            .chatbot-bubble {
+                max-width: 270px;
+                padding: 15px;
+                bottom: 85px;
+            }
+
+            .bubble-title {
+                font-size: 1.1rem;
+            }
+
+            .bubble-content {
+                font-size: 0.85rem;
+            }
+        }
+
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-wrapper">
+   <div class="grid-background"></div>
+   <div class="particles"></div>
+   <div class="content-wrapper">
+    <h1 id="game-title">Anatomia Conectada</h1>
+    <p class="instructions" id="instructions">Conecte as estruturas à raiz central do sistema genital!</p>
+    <div id="game-container">
+     <div class="node root" id="root" style="top: 20px; left: 50%; transform: translateX(-50%);">
+      SISTEMA GENITAL
+     </div>
+     <div class="node central" id="ovary" style="top: 80px; left: 30px;">
+      OVÁRIO
+     </div>
+     <div class="node central" id="tube" style="top: 140px; left: 30px;">
+      TUBA<br>
+      UTERINA
+     </div>
+     <div class="node central" id="uterus" style="top: 200px; left: 30px;">
+      ÚTERO
+     </div>
+     <div class="node central" id="corpus_luteum" style="top: 260px; left: 30px;">
+      CORPO<br>
+      LÚTEO
+     </div>
+     <div class="node central" id="clitoris" style="top: 320px; left: 30px;">
+      CLITÓRIS
+     </div>
+     <div class="node central" id="myometrium" style="top: 380px; left: 30px;">
+      MIOMÉTRIO
+     </div>
+     <div class="node central" id="fimbriae" style="top: 440px; left: 30px;">
+      FÍMBRIAS
+     </div>
+     <div class="node central" id="susp_ligament" style="top: 500px; left: 30px;">
+      LIG. SUSP.
+     </div>
+     <div class="node central" id="testis" style="top: 80px; right: 30px;">
+      TESTÍCULO
+     </div>
+     <div class="node central" id="epididymis" style="top: 140px; right: 30px;">
+      EPIDÍDIMO
+     </div>
+     <div class="node central" id="vas_deferens" style="top: 200px; right: 30px;">
+      DUCTO DEF.
+     </div>
+     <div class="node central" id="seminal_vesicle" style="top: 260px; right: 30px;">
+      VES. SEMINAL
+     </div>
+     <div class="node central" id="prostate" style="top: 320px; right: 30px;">
+      PRÓSTATA
+     </div>
+     <div class="node central" id="pampiniform" style="top: 380px; right: 30px;">
+      PLEXO PAMP.
+     </div>
+     <div class="node central" id="cavernous_bodies" style="top: 440px; right: 30px;">
+      CORP. CAVERN.
+     </div>
+     <div class="node satellite" data-target="ovary" style="top: 60px; left: 50%; transform: translateX(-50%);">
+      Produção de Oócitos
+     </div>
+     <div class="node satellite" data-target="tube" style="top: 100px; left: 50%; transform: translateX(-50%);">
+      Local de Fecundação
+     </div>
+     <div class="node satellite" data-target="uterus" style="top: 140px; left: 50%; transform: translateX(-50%);">
+      Desenvolvimento Fetal
+     </div>
+     <div class="node satellite" data-target="corpus_luteum" style="top: 180px; left: 50%; transform: translateX(-50%);">
+      Produção de Progesterona
+     </div>
+     <div class="node satellite" data-target="clitoris" style="top: 220px; left: 50%; transform: translateX(-50%);">
+      Estrutura Erétil Feminina
+     </div>
+     <div class="node satellite" data-target="myometrium" style="top: 260px; left: 50%; transform: translateX(-50%);">
+      Camada Muscular
+     </div>
+     <div class="node satellite" data-target="fimbriae" style="top: 300px; left: 50%; transform: translateX(-50%);">
+      Captura o Oócito
+     </div>
+     <div class="node satellite" data-target="susp_ligament" style="top: 340px; left: 50%; transform: translateX(-50%);">
+      Fixa o Ovário
+     </div>
+     <div class="node satellite" data-target="testis" style="top: 380px; left: 50%; transform: translateX(-50%);">
+      Produção de Espermatozoides
+     </div>
+     <div class="node satellite" data-target="epididymis" style="top: 420px; left: 50%; transform: translateX(-50%);">
+      Maturação Espermática
+     </div>
+     <div class="node satellite" data-target="vas_deferens" style="top: 460px; left: 50%; transform: translateX(-50%);">
+      Seccionado na Vasectomia
+     </div>
+     <div class="node satellite" data-target="seminal_vesicle" style="top: 500px; left: 50%; transform: translateX(-50%);">
+      60% do Volume Seminal
+     </div>
+     <div class="node satellite" data-target="prostate" style="top: 540px; left: 50%; transform: translateX(-50%);">
+      Fluido Leitoso Alcalino
+     </div>
+     <div class="node satellite" data-target="pampiniform" style="top: 580px; left: 50%; transform: translateX(-50%);">
+      Regulação Térmica
+     </div>
+     <div class="node satellite" data-target="cavernous_bodies" style="top: 620px; left: 50%; transform: translateX(-50%);">
+      Estruturas Eréteis
+     </div>
+     <svg id="connector-svg"></svg>
+    </div>
+    <div class="controls"><button id="check-button">Verificar</button>
+     <p id="score-display"><span id="score-label">Score</span>: <span id="score-value">0/15</span></p>
+    </div>
+   </div>
+  </div>
+  <div class="chatbot-container">
+   <div class="chatbot-bubble" id="chatbot-bubble"><button class="bubble-close" id="bubble-close">✕</button>
+    <h3 class="bubble-title">🤖 Como Jogar</h3>
+    <p class="bubble-content"><strong>1.</strong> Clique no nó raiz "SISTEMA GENITAL"<br><strong>2.</strong> Depois clique em uma estrutura ou função<br><strong>3.</strong> Uma linha conectará os dois nós<br><strong>4.</strong> Clique em "Verificar" para ver seus acertos!<br><br><em>Dica:</em> Arraste os nós para reorganizá-los! 🎯</p>
+    <div class="bubble-arrow"></div>
+   </div><button class="chatbot-button" id="chatbot-button">
+    <div class="robot-antenna"></div>
+    <div class="robot-face">
+     <div class="robot-eyes">
+      <div class="robot-eye"></div>
+      <div class="robot-eye"></div>
+     </div>
+     <div class="robot-mouth"></div>
+    </div></button>
+  </div>
+  <script>
+        const defaultConfig = {
+            game_title: "Anatomia Conectada",
+            instructions: "Conecte as estruturas à raiz central do sistema genital!",
+            check_button: "Verificar",
+            score_label: "Score",
+            background_color: "#0a0e27",
+            surface_color: "#00ffff",
+            text_color: "#ff00ff",
+            primary_action_color: "#00ffff",
+            secondary_action_color: "#ff00ff",
+            font_family: "Rajdhani",
+            font_size: 16
+        };
+
+        let connections = {};
+        let startNode = null;
+
+        async function onConfigChange(config) {
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseSize = config.font_size || defaultConfig.font_size;
+            const baseFontStack = 'sans-serif';
+            
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            
+            document.getElementById('game-title').textContent = config.game_title || defaultConfig.game_title;
+            document.getElementById('game-title').style.fontSize = `${baseSize * 2.2}px`;
+            
+            document.getElementById('instructions').textContent = config.instructions || defaultConfig.instructions;
+            document.getElementById('instructions').style.fontSize = `${baseSize * 1.2}px`;
+            
+            document.getElementById('check-button').textContent = config.check_button || defaultConfig.check_button;
+            document.getElementById('check-button').style.fontSize = `${baseSize * 1.3}px`;
+            
+            document.getElementById('score-label').textContent = config.score_label || defaultConfig.score_label;
+            document.getElementById('score-display').style.fontSize = `${baseSize * 1.5}px`;
+        }
+
+        function initGame() {
+            const nodes = document.querySelectorAll('.node');
+            
+            nodes.forEach(node => {
+                node.addEventListener('click', handleNodeClick);
+                node.addEventListener('mousedown', startDrag);
+                node.addEventListener('touchstart', startDrag, { passive: false });
+            });
+
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('touchmove', drag, { passive: false });
+            document.addEventListener('mouseup', endDrag);
+            document.addEventListener('touchend', endDrag);
+
+            document.getElementById('check-button').addEventListener('click', checkConnections);
+            
+            adjustNodesForMobile();
+            window.addEventListener('resize', adjustNodesForMobile);
+        }
+
+        function adjustNodesForMobile() {
+            if (window.innerWidth <= 768) {
+                const container = document.getElementById('game-container');
+                const containerWidth = container.offsetWidth;
+
+                const femaleStructures = ['ovary', 'tube', 'uterus', 'corpus_luteum', 'clitoris', 'myometrium', 'fimbriae', 'susp_ligament'];
+                femaleStructures.forEach((id, index) => {
+                    const node = document.getElementById(id);
+                    node.style.left = '10px';
+                    node.style.top = (70 + index * 60) + 'px';
+                    node.style.right = 'auto';
+                    node.style.transform = 'none';
+                });
+
+                const maleStructures = ['testis', 'epididymis', 'vas_deferens', 'seminal_vesicle', 'prostate', 'pampiniform', 'cavernous_bodies'];
+                maleStructures.forEach((id, index) => {
+                    const node = document.getElementById(id);
+                    node.style.right = '10px';
+                    node.style.left = 'auto';
+                    node.style.top = (70 + index * 60) + 'px';
+                    node.style.transform = 'none';
+                });
+            }
+        }
+
+        let isDragging = false;
+        let draggedElement = null;
+        let offsetX = 0;
+        let offsetY = 0;
+        let hasMoved = false;
+        let startX = 0;
+        let startY = 0;
+
+        function startDrag(e) {
+            if (e.type === 'mousedown' && e.button !== 0) return;
+            
+            draggedElement = e.currentTarget;
+            hasMoved = false;
+            
+            const rect = draggedElement.getBoundingClientRect();
+            
+            if (e.type === 'touchstart') {
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+                offsetX = e.touches[0].clientX - rect.left;
+                offsetY = e.touches[0].clientY - rect.top;
+            } else {
+                startX = e.clientX;
+                startY = e.clientY;
+                offsetX = e.clientX - rect.left;
+                offsetY = e.clientY - rect.top;
+            }
+        }
+
+        function drag(e) {
+            if (!draggedElement) return;
+            
+            let clientX, clientY;
+            if (e.type === 'touchmove') {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            
+            const deltaX = Math.abs(clientX - startX);
+            const deltaY = Math.abs(clientY - startY);
+            
+            if (deltaX > 5 || deltaY > 5) {
+                isDragging = true;
+                hasMoved = true;
+                e.preventDefault();
+                
+                const container = document.getElementById('game-container');
+                const containerRect = container.getBoundingClientRect();
+                
+                let newX = clientX - containerRect.left - offsetX;
+                let newY = clientY - containerRect.top - offsetY;
+                
+                newX = Math.max(0, Math.min(containerRect.width - draggedElement.offsetWidth, newX));
+                newY = Math.max(0, Math.min(containerRect.height - draggedElement.offsetHeight, newY));
+                
+                draggedElement.style.left = newX + 'px';
+                draggedElement.style.top = newY + 'px';
+                draggedElement.style.right = 'auto';
+                draggedElement.style.transform = 'none';
+                
+                drawConnections();
+            }
+        }
+
+        function endDrag(e) {
+            isDragging = false;
+            draggedElement = null;
+            hasMoved = false;
+        }
+
+        function getCenter(element) {
+            const rect = element.getBoundingClientRect();
+            const containerRect = document.getElementById('game-container').getBoundingClientRect();
+            return {
+                x: rect.left + rect.width / 2 - containerRect.left,
+                y: rect.top + rect.height / 2 - containerRect.top
+            };
+        }
+
+        function handleNodeClick(e) {
+            if (hasMoved) return;
+            
+            const node = e.currentTarget;
+            
+            if (startNode) {
+                if (node === startNode || node.classList.contains(startNode.classList[1])) {
+                    startNode.style.transform = 'scale(1)';
+                    startNode.style.boxShadow = '';
+                    startNode = null;
+                    return;
+                }
+
+                // Precisa ter pelo menos um nó central/root e um satellite
+                const hasRoot = startNode.classList.contains('root') || node.classList.contains('root');
+                const hasCentral = startNode.classList.contains('central') || node.classList.contains('central');
+                const hasSatellite = startNode.classList.contains('satellite') || node.classList.contains('satellite');
+                
+                if (!hasSatellite || !(hasRoot || hasCentral)) {
+                    startNode.style.transform = 'scale(1)';
+                    startNode.style.boxShadow = '';
+                    startNode = null;
+                    return;
+                }
+
+                let centralNode = (startNode.classList.contains('central') || startNode.classList.contains('root')) ? startNode : node;
+                let satelliteNode = startNode.classList.contains('satellite') ? startNode : node;
+
+                // Remove conexão antiga deste satellite
+                for (let key in connections) {
+                    if (connections[key] === satelliteNode.textContent) {
+                        delete connections[key];
+                    }
+                }
+
+                // Cria nova conexão
+                connections[centralNode.id] = satelliteNode.textContent;
+
+                startNode.style.transform = 'scale(1)';
+                startNode.style.boxShadow = '';
+                startNode = null;
+
+                const satellites = document.querySelectorAll('.node.satellite');
+                satellites.forEach(sat => {
+                    sat.classList.remove('connected', 'incorrect');
+                });
+
+                drawConnections();
+
+            } else {
+                startNode = node;
+                const currentTransform = startNode.style.transform || '';
+                if (currentTransform.includes('translateX')) {
+                    startNode.style.transform = currentTransform.replace('scale(1)', 'scale(1.2)');
+                } else {
+                    startNode.style.transform = 'scale(1.2)';
+                }
+            }
+        }
+
+        function drawConnections() {
+            const svg = document.getElementById('connector-svg');
+            svg.innerHTML = '';
+            
+            for (let centralId in connections) {
+                const satelliteText = connections[centralId];
+                const central = document.getElementById(centralId);
+                const satellites = document.querySelectorAll('.node.satellite');
+                let satellite = null;
+                
+                satellites.forEach(sat => {
+                    if (sat.textContent === satelliteText) {
+                        satellite = sat;
+                    }
+                });
+                
+                if (!satellite || !central) continue;
+                
+                const centralCenter = getCenter(central);
+                const satelliteCenter = getCenter(satellite);
+                
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', centralCenter.x);
+                line.setAttribute('y1', centralCenter.y);
+                line.setAttribute('x2', satelliteCenter.x);
+                line.setAttribute('y2', satelliteCenter.y);
+                line.classList.add('connection-line');
+                
+                if (satellite.classList.contains('connected')) {
+                    line.classList.add('correct');
+                } else if (satellite.classList.contains('incorrect')) {
+                    line.classList.add('incorrect');
+                }
+                
+                svg.appendChild(line);
+            }
+        }
+
+        function checkConnections() {
+            let correct = 0;
+            const satellites = document.querySelectorAll('.node.satellite');
+            
+            const correctMap = {
+                'ovary': 'Produção de Oócitos',
+                'tube': 'Local de Fecundação',
+                'uterus': 'Desenvolvimento Fetal',
+                'corpus_luteum': 'Produção de Progesterona',
+                'clitoris': 'Estrutura Erétil Feminina',
+                'myometrium': 'Camada Muscular',
+                'fimbriae': 'Captura o Oócito',
+                'susp_ligament': 'Fixa o Ovário',
+                'testis': 'Produção de Espermatozoides',
+                'epididymis': 'Maturação Espermática',
+                'vas_deferens': 'Seccionado na Vasectomia',
+                'seminal_vesicle': '60% do Volume Seminal',
+                'prostate': 'Fluido Leitoso Alcalino',
+                'pampiniform': 'Regulação Térmica',
+                'cavernous_bodies': 'Estruturas Eréteis'
+            };
+            
+            satellites.forEach(satellite => {
+                satellite.classList.remove('connected', 'incorrect');
+            });
+            
+            for (let centralId in correctMap) {
+                const correctSatelliteText = correctMap[centralId];
+                const connectedSatelliteText = connections[centralId];
+                
+                if (connectedSatelliteText) {
+                    satellites.forEach(sat => {
+                        if (sat.textContent === connectedSatelliteText) {
+                            if (connectedSatelliteText === correctSatelliteText) {
+                                sat.classList.add('connected');
+                                correct++;
+                            } else {
+                                sat.classList.add('incorrect');
+                            }
+                        }
+                    });
+                }
+            }
+            
+            document.getElementById('score-value').textContent = `${correct}/15`;
+            drawConnections();
+            
+            if (correct === 15) {
+                setTimeout(() => {
+                    const message = document.createElement('div');
+                    message.textContent = '🎉 PERFEITO! TODOS ACERTOS!';
+                    message.style.cssText = `
+                        position: fixed;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        background: linear-gradient(135deg, #00ff88, #00cc66);
+                        color: #0a0e27;
+                        padding: 2rem 3rem;
+                        border-radius: 20px;
+                        font-size: 1.8rem;
+                        font-weight: 900;
+                        box-shadow: 0 0 40px #00ff88;
+                        z-index: 10000;
+                        font-family: 'Orbitron', sans-serif;
+                        letter-spacing: 2px;
+                        border: 3px solid #00ff88;
+                    `;
+                    document.body.appendChild(message);
+                    
+                    setTimeout(() => {
+                        message.remove();
+                    }, 3000);
+                }, 300);
+            }
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.surface_color || defaultConfig.surface_color,
+                            set: (value) => {
+                                config.surface_color = value;
+                                window.elementSdk.setConfig({ surface_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                            set: (value) => {
+                                config.primary_action_color = value;
+                                window.elementSdk.setConfig({ primary_action_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                            set: (value) => {
+                                config.secondary_action_color = value;
+                                window.elementSdk.setConfig({ secondary_action_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            config.font_family = value;
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            config.font_size = value;
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["game_title", config.game_title || defaultConfig.game_title],
+                    ["instructions", config.instructions || defaultConfig.instructions],
+                    ["check_button", config.check_button || defaultConfig.check_button],
+                    ["score_label", config.score_label || defaultConfig.score_label]
+                ])
+            });
+        }
+
+        function createParticles() {
+            const particlesContainer = document.querySelector('.particles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function initChatbot() {
+            const chatbotButton = document.getElementById('chatbot-button');
+            const chatbotBubble = document.getElementById('chatbot-bubble');
+            const bubbleClose = document.getElementById('bubble-close');
+
+            chatbotButton.addEventListener('click', () => {
+                chatbotBubble.classList.toggle('active');
+            });
+
+            bubbleClose.addEventListener('click', (e) => {
+                e.stopPropagation();
+                chatbotBubble.classList.remove('active');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!chatbotButton.contains(e.target) && !chatbotBubble.contains(e.target)) {
+                    chatbotBubble.classList.remove('active');
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            initGame();
+            initChatbot();
+            onConfigChange(window.elementSdk ? window.elementSdk.config : defaultConfig);
+        });
+
+        window.addEventListener('resize', drawConnections);
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a56b2fbb7048bf6',t:'MTc2NDI5OTcwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
