@@ -197,6 +197,193 @@
             }
         }
 
+        /* Sistema de moedas e vida */
+        .stats-container {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(10, 14, 39, 0.9);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 3px solid;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .coins-box {
+            border-color: #ffaa00;
+            color: #ffaa00;
+            text-shadow: 0 0 10px #ffaa00;
+            box-shadow: 0 0 20px #ffaa00, 0 0 40px #ffaa00;
+        }
+
+        .lives-box {
+            border-color: #ff0080;
+            color: #ff0080;
+            text-shadow: 0 0 10px #ff0080;
+            box-shadow: 0 0 20px #ff0080, 0 0 40px #ff0080;
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stat-box {
+                padding: 0.8rem 1.5rem;
+                font-size: 1.4rem;
+            }
+
+            .stat-icon {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animação de feedback */
+        .feedback-animation {
+            position: fixed;
+            font-size: 4rem;
+            font-weight: 900;
+            z-index: 10000;
+            pointer-events: none;
+            animation: feedbackFloat 1.5s ease-out forwards;
+        }
+
+        @keyframes feedbackFloat {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -200%) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Game Over Overlay */
+        .game-over-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .game-over-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .game-over-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 3rem;
+            border-radius: 30px;
+            text-align: center;
+            border: 5px solid #ff0080;
+            box-shadow: 0 0 50px #ff0080;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.5);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .game-over-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            color: #ff0080;
+            text-shadow: 0 0 20px #ff0080, 0 0 40px #ff0080;
+            margin: 0 0 1rem 0;
+            animation: neonPulse 1s infinite alternate;
+        }
+
+        .game-over-message {
+            font-size: 1.5rem;
+            color: #00ffff;
+            margin: 1rem 0 2rem 0;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        .restart-button {
+            background: linear-gradient(135deg, #00ff88, #00cc66);
+            color: #0a0e27;
+            border: 3px solid #00ff88;
+            padding: 1.2rem 3rem;
+            font-size: 1.5rem;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px #00ff88;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .restart-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px #00ff88;
+        }
+
+        @media (max-width: 768px) {
+            .game-over-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .game-over-title {
+                font-size: 2.5rem;
+            }
+
+            .game-over-message {
+                font-size: 1.2rem;
+            }
+
+            .restart-button {
+                padding: 1rem 2rem;
+                font-size: 1.2rem;
+            }
+        }
+
         /* Container do jogo com borda neon */
         #game-container {
             position: relative;
@@ -386,6 +573,65 @@
                 inset 0 0 15px rgba(255, 51, 102, 0.4);
         }
 
+        .node.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.5);
+            transition: all 0.5s ease;
+        }
+
+        .node.visible {
+            opacity: 1;
+            pointer-events: all;
+            transform: scale(1);
+            transition: all 0.5s ease;
+        }
+
+        .node.level-1 {
+            background: linear-gradient(135deg, #ff6600, #ff9933);
+            border-color: #ff6600;
+            box-shadow: 
+                0 0 20px #ff6600,
+                0 0 35px #ff6600,
+                inset 0 0 15px rgba(255, 102, 0, 0.4);
+            width: 180px;
+            color: #0a0e27;
+            font-weight: 900;
+        }
+
+        .node.level-2 {
+            background: linear-gradient(135deg, #ff0080, #7928ca);
+            color: #ffffff;
+            width: 160px;
+            border-color: #ff0080;
+            box-shadow: 
+                0 0 15px #ff0080,
+                0 0 25px #ff0080,
+                inset 0 0 10px rgba(255, 0, 128, 0.3);
+        }
+
+        .node.level-3 {
+            background: linear-gradient(135deg, #9933ff, #cc66ff);
+            color: #ffffff;
+            width: 150px;
+            border-color: #9933ff;
+            box-shadow: 
+                0 0 15px #9933ff,
+                0 0 25px #9933ff,
+                inset 0 0 10px rgba(153, 51, 255, 0.3);
+        }
+
+        .node.level-4 {
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            color: #0a0e27;
+            width: 220px;
+            border-color: #00d4ff;
+            box-shadow: 
+                0 0 15px #00d4ff,
+                0 0 25px #00d4ff,
+                inset 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
         /* Controles com botões neon */
         .controls {
             display: flex;
@@ -474,27 +720,27 @@
             }
         }
 
-        /* Linhas de conexão com efeito neon */
+        /* Linhas de conexão com efeito neon intenso */
         .connection-line {
             stroke: #00ffff;
-            stroke-width: 5;
+            stroke-width: 8;
             fill: none;
             opacity: 1;
-            filter: drop-shadow(0 0 10px #00ffff) drop-shadow(0 0 20px #00ffff);
+            filter: drop-shadow(0 0 15px #00ffff) drop-shadow(0 0 30px #00ffff) drop-shadow(0 0 45px #00ffff);
         }
 
         .connection-line.correct {
             stroke: #00ff88;
-            stroke-width: 6;
+            stroke-width: 9;
             opacity: 1;
-            filter: drop-shadow(0 0 15px #00ff88) drop-shadow(0 0 25px #00ff88);
+            filter: drop-shadow(0 0 20px #00ff88) drop-shadow(0 0 35px #00ff88) drop-shadow(0 0 50px #00ff88);
         }
 
         .connection-line.incorrect {
             stroke: #ff3366;
-            stroke-width: 6;
+            stroke-width: 9;
             opacity: 1;
-            filter: drop-shadow(0 0 15px #ff3366) drop-shadow(0 0 25px #ff3366);
+            filter: drop-shadow(0 0 20px #ff3366) drop-shadow(0 0 35px #ff3366) drop-shadow(0 0 50px #ff3366);
         }
 
         /* Chatbot com estilo futurista */
@@ -740,114 +986,130 @@
    <div class="particles"></div>
    <div class="content-wrapper">
     <h1 id="game-title">Anatomia Conectada</h1>
-    <p class="instructions" id="instructions">Conecte as estruturas à raiz central do sistema genital!</p>
-    <div id="game-container">
-     <div class="node root" id="root" style="top: 20px; left: 50%; transform: translateX(-50%);">
-      SISTEMA GENITAL
+    <p class="instructions" id="instructions">Clique nos nós para expandir! Acerte para ganhar moedas 🪙 ou erre e perca vidas 💣!</p>
+    <div class="stats-container">
+     <div class="stat-box coins-box"><span class="stat-icon">🪙</span> <span id="coins-display">0</span>
      </div>
-     <div class="node central" id="ovary" style="top: 80px; left: 30px;">
+     <div class="stat-box lives-box"><span class="stat-icon">❤️</span> <span id="lives-display">3</span>
+     </div>
+    </div>
+    <div id="game-container"><!-- Nível 0: Raiz -->
+     <div class="node root" id="root" data-level="0" style="top: 50px; left: 50%; transform: translateX(-50%);">
+      SISTEMA GENITAL
+     </div><!-- Nível 1: Sistemas principais (ocultos inicialmente) -->
+     <div class="node level-1 hidden" id="female_system" data-level="1" data-parent="root" style="top: 150px; left: 20%;">
+      SISTEMA FEMININO
+     </div>
+     <div class="node level-1 hidden" id="male_system" data-level="1" data-parent="root" style="top: 150px; right: 20%;">
+      SISTEMA MASCULINO
+     </div><!-- Nível 2: Estruturas femininas (ocultas inicialmente) -->
+     <div class="node level-2 hidden" id="ovary" data-level="2" data-parent="female_system" style="top: 250px; left: 5%;">
       OVÁRIO
      </div>
-     <div class="node central" id="tube" style="top: 140px; left: 30px;">
-      TUBA<br>
-      UTERINA
+     <div class="node level-2 hidden" id="tube" data-level="2" data-parent="female_system" style="top: 310px; left: 5%;">
+      TUBA UTERINA
      </div>
-     <div class="node central" id="uterus" style="top: 200px; left: 30px;">
+     <div class="node level-2 hidden" id="uterus" data-level="2" data-parent="female_system" style="top: 370px; left: 5%;">
       ÚTERO
      </div>
-     <div class="node central" id="corpus_luteum" style="top: 260px; left: 30px;">
-      CORPO<br>
-      LÚTEO
-     </div>
-     <div class="node central" id="clitoris" style="top: 320px; left: 30px;">
+     <div class="node level-2 hidden" id="clitoris" data-level="2" data-parent="female_system" style="top: 430px; left: 5%;">
       CLITÓRIS
-     </div>
-     <div class="node central" id="myometrium" style="top: 380px; left: 30px;">
-      MIOMÉTRIO
-     </div>
-     <div class="node central" id="fimbriae" style="top: 440px; left: 30px;">
-      FÍMBRIAS
-     </div>
-     <div class="node central" id="susp_ligament" style="top: 500px; left: 30px;">
-      LIG. SUSP.
-     </div>
-     <div class="node central" id="testis" style="top: 80px; right: 30px;">
+     </div><!-- Nível 2: Estruturas masculinas (ocultas inicialmente) -->
+     <div class="node level-2 hidden" id="testis" data-level="2" data-parent="male_system" style="top: 250px; right: 5%;">
       TESTÍCULO
      </div>
-     <div class="node central" id="epididymis" style="top: 140px; right: 30px;">
+     <div class="node level-2 hidden" id="epididymis" data-level="2" data-parent="male_system" style="top: 310px; right: 5%;">
       EPIDÍDIMO
      </div>
-     <div class="node central" id="vas_deferens" style="top: 200px; right: 30px;">
-      DUCTO DEF.
+     <div class="node level-2 hidden" id="vas_deferens" data-level="2" data-parent="male_system" style="top: 370px; right: 5%;">
+      DUCTO DEFERENTE
      </div>
-     <div class="node central" id="seminal_vesicle" style="top: 260px; right: 30px;">
-      VES. SEMINAL
-     </div>
-     <div class="node central" id="prostate" style="top: 320px; right: 30px;">
+     <div class="node level-2 hidden" id="prostate" data-level="2" data-parent="male_system" style="top: 430px; right: 5%;">
       PRÓSTATA
+     </div><!-- Nível 3: Detalhes femininos (ocultos inicialmente) -->
+     <div class="node level-3 hidden" id="corpus_luteum" data-level="3" data-parent="ovary" style="top: 220px; left: 25%;">
+      CORPO LÚTEO
      </div>
-     <div class="node central" id="pampiniform" style="top: 380px; right: 30px;">
-      PLEXO PAMP.
+     <div class="node level-3 hidden" id="fimbriae" data-level="3" data-parent="tube" style="top: 280px; left: 25%;">
+      FÍMBRIAS
      </div>
-     <div class="node central" id="cavernous_bodies" style="top: 440px; right: 30px;">
-      CORP. CAVERN.
+     <div class="node level-3 hidden" id="myometrium" data-level="3" data-parent="uterus" style="top: 340px; left: 25%;">
+      MIOMÉTRIO
      </div>
-     <div class="node satellite" data-target="ovary" style="top: 60px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-3 hidden" id="susp_ligament" data-level="3" data-parent="ovary" style="top: 250px; left: 25%;">
+      LIG. SUSPENSOR
+     </div><!-- Nível 3: Detalhes masculinos (ocultos inicialmente) -->
+     <div class="node level-3 hidden" id="seminal_vesicle" data-level="3" data-parent="vas_deferens" style="top: 340px; right: 25%;">
+      VESÍCULA SEMINAL
+     </div>
+     <div class="node level-3 hidden" id="pampiniform" data-level="3" data-parent="testis" style="top: 220px; right: 25%;">
+      PLEXO PAMPINIFORME
+     </div>
+     <div class="node level-3 hidden" id="cavernous_bodies" data-level="3" data-parent="male_system" style="top: 490px; right: 5%;">
+      CORPOS CAVERNOSOS
+     </div><!-- Nível 4: Funções (ocultas inicialmente) -->
+     <div class="node level-4 hidden satellite" id="func_ovary" data-level="4" data-parent="ovary" style="top: 250px; left: 40%;">
       Produção de Oócitos
      </div>
-     <div class="node satellite" data-target="tube" style="top: 100px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_tube" data-level="4" data-parent="tube" style="top: 310px; left: 40%;">
       Local de Fecundação
      </div>
-     <div class="node satellite" data-target="uterus" style="top: 140px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_uterus" data-level="4" data-parent="uterus" style="top: 370px; left: 40%;">
       Desenvolvimento Fetal
      </div>
-     <div class="node satellite" data-target="corpus_luteum" style="top: 180px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_corpus" data-level="4" data-parent="corpus_luteum" style="top: 220px; left: 45%;">
       Produção de Progesterona
      </div>
-     <div class="node satellite" data-target="clitoris" style="top: 220px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_clitoris" data-level="4" data-parent="clitoris" style="top: 430px; left: 40%;">
       Estrutura Erétil Feminina
      </div>
-     <div class="node satellite" data-target="myometrium" style="top: 260px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_myo" data-level="4" data-parent="myometrium" style="top: 340px; left: 45%;">
       Camada Muscular
      </div>
-     <div class="node satellite" data-target="fimbriae" style="top: 300px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_fimbriae" data-level="4" data-parent="fimbriae" style="top: 280px; left: 45%;">
       Captura o Oócito
      </div>
-     <div class="node satellite" data-target="susp_ligament" style="top: 340px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_ligament" data-level="4" data-parent="susp_ligament" style="top: 250px; left: 45%;">
       Fixa o Ovário
      </div>
-     <div class="node satellite" data-target="testis" style="top: 380px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_testis" data-level="4" data-parent="testis" style="top: 250px; right: 40%;">
       Produção de Espermatozoides
      </div>
-     <div class="node satellite" data-target="epididymis" style="top: 420px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_epididymis" data-level="4" data-parent="epididymis" style="top: 310px; right: 40%;">
       Maturação Espermática
      </div>
-     <div class="node satellite" data-target="vas_deferens" style="top: 460px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_vas" data-level="4" data-parent="vas_deferens" style="top: 370px; right: 40%;">
       Seccionado na Vasectomia
      </div>
-     <div class="node satellite" data-target="seminal_vesicle" style="top: 500px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_seminal" data-level="4" data-parent="seminal_vesicle" style="top: 340px; right: 45%;">
       60% do Volume Seminal
      </div>
-     <div class="node satellite" data-target="prostate" style="top: 540px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_prostate" data-level="4" data-parent="prostate" style="top: 430px; right: 40%;">
       Fluido Leitoso Alcalino
      </div>
-     <div class="node satellite" data-target="pampiniform" style="top: 580px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_pampiniform" data-level="4" data-parent="pampiniform" style="top: 220px; right: 45%;">
       Regulação Térmica
      </div>
-     <div class="node satellite" data-target="cavernous_bodies" style="top: 620px; left: 50%; transform: translateX(-50%);">
+     <div class="node level-4 hidden satellite" id="func_cavernous" data-level="4" data-parent="cavernous_bodies" style="top: 490px; right: 40%;">
       Estruturas Eréteis
      </div>
      <svg id="connector-svg"></svg>
     </div>
-    <div class="controls"><button id="check-button">Verificar</button>
-     <p id="score-display"><span id="score-label">Score</span>: <span id="score-value">0/15</span></p>
+    <div class="controls"><button id="check-button">Mostrar Tudo</button>
+     <p id="score-display"><span id="score-label">Nós Visíveis</span>: <span id="score-value">1/24</span></p>
     </div>
+   </div>
+  </div>
+  <div class="game-over-overlay" id="game-over-overlay">
+   <div class="game-over-content">
+    <h2 class="game-over-title">💣 GAME OVER 💣</h2>
+    <p class="game-over-message">Você perdeu todas as vidas!<br><strong>Moedas conquistadas: <span id="final-coins">0</span> 🪙</strong></p><button class="restart-button" id="restart-button">Jogar Novamente</button>
    </div>
   </div>
   <div class="chatbot-container">
    <div class="chatbot-bubble" id="chatbot-bubble"><button class="bubble-close" id="bubble-close">✕</button>
-    <h3 class="bubble-title">🤖 Como Jogar</h3>
-    <p class="bubble-content"><strong>1.</strong> Clique no nó raiz "SISTEMA GENITAL"<br><strong>2.</strong> Depois clique em uma estrutura ou função<br><strong>3.</strong> Uma linha conectará os dois nós<br><strong>4.</strong> Clique em "Verificar" para ver seus acertos!<br><br><em>Dica:</em> Arraste os nós para reorganizá-los! 🎯</p>
+    <h3 class="bubble-title">🤖 Como Explorar</h3>
+    <p class="bubble-content"><strong>1.</strong> Clique em "SISTEMA GENITAL" para expandir<br><strong>2.</strong> Clique em qualquer nó para ver seus filhos<br><strong>3.</strong> Clique novamente para colapsar<br><strong>4.</strong> Use "Mostrar Tudo" para expandir tudo de uma vez!<br><br><em>Dica:</em> Explore a hierarquia clicando nos nós! 🌳</p>
     <div class="bubble-arrow"></div>
    </div><button class="chatbot-button" id="chatbot-button">
     <div class="robot-antenna"></div>
@@ -862,9 +1124,9 @@
   <script>
         const defaultConfig = {
             game_title: "Anatomia Conectada",
-            instructions: "Conecte as estruturas à raiz central do sistema genital!",
-            check_button: "Verificar",
-            score_label: "Score",
+            instructions: "Clique em Sistema Genital para expandir o fluxograma!",
+            check_button: "Mostrar Tudo",
+            score_label: "Nós Visíveis",
             background_color: "#0a0e27",
             surface_color: "#00ffff",
             text_color: "#ff00ff",
@@ -874,8 +1136,32 @@
             font_size: 16
         };
 
-        let connections = {};
-        let startNode = null;
+        let expandedNodes = new Set();
+        let allNodesVisible = false;
+        let coins = 0;
+        let lives = 3;
+        let gameActive = true;
+
+        // Mapeamento de conexões corretas
+        const correctConnections = {
+            'root': ['female_system', 'male_system'],
+            'female_system': ['ovary', 'tube', 'uterus', 'clitoris'],
+            'male_system': ['testis', 'epididymis', 'vas_deferens', 'prostate', 'cavernous_bodies'],
+            'ovary': ['corpus_luteum', 'susp_ligament', 'func_ovary'],
+            'tube': ['fimbriae', 'func_tube'],
+            'uterus': ['myometrium', 'func_uterus'],
+            'clitoris': ['func_clitoris'],
+            'testis': ['pampiniform', 'func_testis'],
+            'epididymis': ['func_epididymis'],
+            'vas_deferens': ['seminal_vesicle', 'func_vas'],
+            'prostate': ['func_prostate'],
+            'corpus_luteum': ['func_corpus'],
+            'fimbriae': ['func_fimbriae'],
+            'myometrium': ['func_myo'],
+            'seminal_vesicle': ['func_seminal'],
+            'pampiniform': ['func_pampiniform'],
+            'cavernous_bodies': ['func_cavernous']
+        };
 
         async function onConfigChange(config) {
             const customFont = config.font_family || defaultConfig.font_family;
@@ -902,117 +1188,192 @@
             
             nodes.forEach(node => {
                 node.addEventListener('click', handleNodeClick);
-                node.addEventListener('mousedown', startDrag);
-                node.addEventListener('touchstart', startDrag, { passive: false });
             });
 
-            document.addEventListener('mousemove', drag);
-            document.addEventListener('touchmove', drag, { passive: false });
-            document.addEventListener('mouseup', endDrag);
-            document.addEventListener('touchend', endDrag);
-
-            document.getElementById('check-button').addEventListener('click', checkConnections);
+            document.getElementById('check-button').addEventListener('click', showAllNodes);
             
-            adjustNodesForMobile();
-            window.addEventListener('resize', adjustNodesForMobile);
+            updateVisibleCount();
         }
 
-        function adjustNodesForMobile() {
-            if (window.innerWidth <= 768) {
-                const container = document.getElementById('game-container');
-                const containerWidth = container.offsetWidth;
+        function handleNodeClick(e) {
+            if (!gameActive) return;
+            
+            const node = e.currentTarget;
+            const nodeId = node.id;
+            
+            if (expandedNodes.has(nodeId)) {
+                // Já expandido, não faz nada
+                return;
+            }
+            
+            // Verifica se o pai foi expandido (necessário para clicar)
+            const parentId = node.dataset.parent;
+            if (parentId && !expandedNodes.has(parentId) && parentId !== 'root') {
+                showFeedback(e.clientX, e.clientY, '⚠️', '#ffaa00');
+                return;
+            }
+            
+            // Expandir mostrando os filhos diretos
+            expandNode(nodeId);
+            
+            // Verificar se a expansão está correta
+            const children = document.querySelectorAll(`[data-parent="${nodeId}"]`);
+            const childIds = Array.from(children).map(child => child.id);
+            const correctChildren = correctConnections[nodeId] || [];
+            
+            // Verifica se todos os filhos que aparecem estão corretos
+            let allCorrect = true;
+            for (let childId of childIds) {
+                if (!correctChildren.includes(childId)) {
+                    allCorrect = false;
+                    break;
+                }
+            }
+            
+            if (allCorrect && childIds.length > 0) {
+                // Acertou! Ganha moedas baseado no número de filhos revelados
+                const coinsEarned = childIds.length;
+                coins += coinsEarned;
+                updateCoins();
+                showFeedback(e.clientX, e.clientY, `+${coinsEarned}🪙`, '#ffaa00');
+                node.classList.add('connected');
+            } else if (childIds.length > 0) {
+                // Errou! Perde uma vida
+                lives--;
+                updateLives();
+                showFeedback(e.clientX, e.clientY, '💣', '#ff3366');
+                node.classList.add('incorrect');
+                
+                if (lives <= 0) {
+                    gameOver();
+                }
+            }
+            
+            updateVisibleCount();
+            drawConnections();
+        }
 
-                const femaleStructures = ['ovary', 'tube', 'uterus', 'corpus_luteum', 'clitoris', 'myometrium', 'fimbriae', 'susp_ligament'];
-                femaleStructures.forEach((id, index) => {
-                    const node = document.getElementById(id);
-                    node.style.left = '10px';
-                    node.style.top = (70 + index * 60) + 'px';
-                    node.style.right = 'auto';
-                    node.style.transform = 'none';
+        function expandNode(nodeId) {
+            expandedNodes.add(nodeId);
+            
+            const children = document.querySelectorAll(`[data-parent="${nodeId}"]`);
+            
+            children.forEach(child => {
+                child.classList.remove('hidden');
+                child.classList.add('visible');
+            });
+        }
+
+        function collapseNode(nodeId) {
+            expandedNodes.delete(nodeId);
+            
+            const children = document.querySelectorAll(`[data-parent="${nodeId}"]`);
+            
+            children.forEach(child => {
+                child.classList.remove('visible');
+                child.classList.add('hidden');
+                
+                // Colapsar recursivamente
+                if (expandedNodes.has(child.id)) {
+                    collapseNode(child.id);
+                }
+            });
+        }
+
+        function showAllNodes() {
+            if (!gameActive) return;
+            
+            if (allNodesVisible) {
+                // Esconder tudo exceto a raiz
+                const allNodes = document.querySelectorAll('.node');
+                allNodes.forEach(node => {
+                    if (node.id !== 'root') {
+                        node.classList.remove('visible');
+                        node.classList.add('hidden');
+                    }
                 });
-
-                const maleStructures = ['testis', 'epididymis', 'vas_deferens', 'seminal_vesicle', 'prostate', 'pampiniform', 'cavernous_bodies'];
-                maleStructures.forEach((id, index) => {
-                    const node = document.getElementById(id);
-                    node.style.right = '10px';
-                    node.style.left = 'auto';
-                    node.style.top = (70 + index * 60) + 'px';
-                    node.style.transform = 'none';
+                expandedNodes.clear();
+                allNodesVisible = false;
+                document.getElementById('check-button').textContent = 'Mostrar Tudo';
+            } else {
+                // Mostrar tudo
+                const allNodes = document.querySelectorAll('.node');
+                allNodes.forEach(node => {
+                    node.classList.remove('hidden');
+                    node.classList.add('visible');
+                    if (node.id !== 'root') {
+                        expandedNodes.add(node.id);
+                    }
                 });
+                allNodesVisible = true;
+                document.getElementById('check-button').textContent = 'Esconder Tudo';
             }
+            
+            updateVisibleCount();
+            drawConnections();
         }
 
-        let isDragging = false;
-        let draggedElement = null;
-        let offsetX = 0;
-        let offsetY = 0;
-        let hasMoved = false;
-        let startX = 0;
-        let startY = 0;
-
-        function startDrag(e) {
-            if (e.type === 'mousedown' && e.button !== 0) return;
-            
-            draggedElement = e.currentTarget;
-            hasMoved = false;
-            
-            const rect = draggedElement.getBoundingClientRect();
-            
-            if (e.type === 'touchstart') {
-                startX = e.touches[0].clientX;
-                startY = e.touches[0].clientY;
-                offsetX = e.touches[0].clientX - rect.left;
-                offsetY = e.touches[0].clientY - rect.top;
-            } else {
-                startX = e.clientX;
-                startY = e.clientY;
-                offsetX = e.clientX - rect.left;
-                offsetY = e.clientY - rect.top;
-            }
+        function updateCoins() {
+            document.getElementById('coins-display').textContent = coins;
         }
 
-        function drag(e) {
-            if (!draggedElement) return;
-            
-            let clientX, clientY;
-            if (e.type === 'touchmove') {
-                clientX = e.touches[0].clientX;
-                clientY = e.touches[0].clientY;
-            } else {
-                clientX = e.clientX;
-                clientY = e.clientY;
-            }
-            
-            const deltaX = Math.abs(clientX - startX);
-            const deltaY = Math.abs(clientY - startY);
-            
-            if (deltaX > 5 || deltaY > 5) {
-                isDragging = true;
-                hasMoved = true;
-                e.preventDefault();
-                
-                const container = document.getElementById('game-container');
-                const containerRect = container.getBoundingClientRect();
-                
-                let newX = clientX - containerRect.left - offsetX;
-                let newY = clientY - containerRect.top - offsetY;
-                
-                newX = Math.max(0, Math.min(containerRect.width - draggedElement.offsetWidth, newX));
-                newY = Math.max(0, Math.min(containerRect.height - draggedElement.offsetHeight, newY));
-                
-                draggedElement.style.left = newX + 'px';
-                draggedElement.style.top = newY + 'px';
-                draggedElement.style.right = 'auto';
-                draggedElement.style.transform = 'none';
-                
-                drawConnections();
-            }
+        function updateLives() {
+            document.getElementById('lives-display').textContent = lives;
         }
 
-        function endDrag(e) {
-            isDragging = false;
-            draggedElement = null;
-            hasMoved = false;
+        function showFeedback(x, y, emoji, color) {
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback-animation';
+            feedback.textContent = emoji;
+            feedback.style.left = x + 'px';
+            feedback.style.top = y + 'px';
+            feedback.style.color = color;
+            feedback.style.textShadow = `0 0 20px ${color}, 0 0 40px ${color}`;
+            
+            document.body.appendChild(feedback);
+            
+            setTimeout(() => {
+                feedback.remove();
+            }, 1500);
+        }
+
+        function gameOver() {
+            gameActive = false;
+            document.getElementById('final-coins').textContent = coins;
+            document.getElementById('game-over-overlay').classList.add('active');
+        }
+
+        function restartGame() {
+            // Resetar estados
+            coins = 0;
+            lives = 3;
+            gameActive = true;
+            expandedNodes.clear();
+            allNodesVisible = false;
+            
+            // Resetar UI
+            updateCoins();
+            updateLives();
+            document.getElementById('game-over-overlay').classList.remove('active');
+            document.getElementById('check-button').textContent = 'Mostrar Tudo';
+            
+            // Esconder todos os nós exceto raiz
+            const allNodes = document.querySelectorAll('.node');
+            allNodes.forEach(node => {
+                node.classList.remove('connected', 'incorrect');
+                if (node.id !== 'root') {
+                    node.classList.remove('visible');
+                    node.classList.add('hidden');
+                }
+            });
+            
+            updateVisibleCount();
+            drawConnections();
+        }
+
+        function updateVisibleCount() {
+            const visibleNodes = document.querySelectorAll('.node.visible, .node.root').length;
+            document.getElementById('score-value').textContent = `${visibleNodes}/${document.querySelectorAll('.node').length}`;
         }
 
         function getCenter(element) {
@@ -1024,179 +1385,31 @@
             };
         }
 
-        function handleNodeClick(e) {
-            if (hasMoved) return;
-            
-            const node = e.currentTarget;
-            
-            if (startNode) {
-                if (node === startNode || node.classList.contains(startNode.classList[1])) {
-                    startNode.style.transform = 'scale(1)';
-                    startNode.style.boxShadow = '';
-                    startNode = null;
-                    return;
-                }
-
-                // Precisa ter pelo menos um nó central/root e um satellite
-                const hasRoot = startNode.classList.contains('root') || node.classList.contains('root');
-                const hasCentral = startNode.classList.contains('central') || node.classList.contains('central');
-                const hasSatellite = startNode.classList.contains('satellite') || node.classList.contains('satellite');
-                
-                if (!hasSatellite || !(hasRoot || hasCentral)) {
-                    startNode.style.transform = 'scale(1)';
-                    startNode.style.boxShadow = '';
-                    startNode = null;
-                    return;
-                }
-
-                let centralNode = (startNode.classList.contains('central') || startNode.classList.contains('root')) ? startNode : node;
-                let satelliteNode = startNode.classList.contains('satellite') ? startNode : node;
-
-                // Remove conexão antiga deste satellite
-                for (let key in connections) {
-                    if (connections[key] === satelliteNode.textContent) {
-                        delete connections[key];
-                    }
-                }
-
-                // Cria nova conexão
-                connections[centralNode.id] = satelliteNode.textContent;
-
-                startNode.style.transform = 'scale(1)';
-                startNode.style.boxShadow = '';
-                startNode = null;
-
-                const satellites = document.querySelectorAll('.node.satellite');
-                satellites.forEach(sat => {
-                    sat.classList.remove('connected', 'incorrect');
-                });
-
-                drawConnections();
-
-            } else {
-                startNode = node;
-                const currentTransform = startNode.style.transform || '';
-                if (currentTransform.includes('translateX')) {
-                    startNode.style.transform = currentTransform.replace('scale(1)', 'scale(1.2)');
-                } else {
-                    startNode.style.transform = 'scale(1.2)';
-                }
-            }
-        }
-
         function drawConnections() {
             const svg = document.getElementById('connector-svg');
             svg.innerHTML = '';
             
-            for (let centralId in connections) {
-                const satelliteText = connections[centralId];
-                const central = document.getElementById(centralId);
-                const satellites = document.querySelectorAll('.node.satellite');
-                let satellite = null;
+            const allNodes = document.querySelectorAll('.node.visible, .node.root');
+            
+            allNodes.forEach(node => {
+                const parentId = node.dataset.parent;
+                if (!parentId) return;
                 
-                satellites.forEach(sat => {
-                    if (sat.textContent === satelliteText) {
-                        satellite = sat;
-                    }
-                });
+                const parent = document.getElementById(parentId);
+                if (!parent || !parent.classList.contains('visible') && parent.id !== 'root') return;
                 
-                if (!satellite || !central) continue;
-                
-                const centralCenter = getCenter(central);
-                const satelliteCenter = getCenter(satellite);
+                const parentCenter = getCenter(parent);
+                const nodeCenter = getCenter(node);
                 
                 const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                line.setAttribute('x1', centralCenter.x);
-                line.setAttribute('y1', centralCenter.y);
-                line.setAttribute('x2', satelliteCenter.x);
-                line.setAttribute('y2', satelliteCenter.y);
+                line.setAttribute('x1', parentCenter.x);
+                line.setAttribute('y1', parentCenter.y);
+                line.setAttribute('x2', nodeCenter.x);
+                line.setAttribute('y2', nodeCenter.y);
                 line.classList.add('connection-line');
                 
-                if (satellite.classList.contains('connected')) {
-                    line.classList.add('correct');
-                } else if (satellite.classList.contains('incorrect')) {
-                    line.classList.add('incorrect');
-                }
-                
                 svg.appendChild(line);
-            }
-        }
-
-        function checkConnections() {
-            let correct = 0;
-            const satellites = document.querySelectorAll('.node.satellite');
-            
-            const correctMap = {
-                'ovary': 'Produção de Oócitos',
-                'tube': 'Local de Fecundação',
-                'uterus': 'Desenvolvimento Fetal',
-                'corpus_luteum': 'Produção de Progesterona',
-                'clitoris': 'Estrutura Erétil Feminina',
-                'myometrium': 'Camada Muscular',
-                'fimbriae': 'Captura o Oócito',
-                'susp_ligament': 'Fixa o Ovário',
-                'testis': 'Produção de Espermatozoides',
-                'epididymis': 'Maturação Espermática',
-                'vas_deferens': 'Seccionado na Vasectomia',
-                'seminal_vesicle': '60% do Volume Seminal',
-                'prostate': 'Fluido Leitoso Alcalino',
-                'pampiniform': 'Regulação Térmica',
-                'cavernous_bodies': 'Estruturas Eréteis'
-            };
-            
-            satellites.forEach(satellite => {
-                satellite.classList.remove('connected', 'incorrect');
             });
-            
-            for (let centralId in correctMap) {
-                const correctSatelliteText = correctMap[centralId];
-                const connectedSatelliteText = connections[centralId];
-                
-                if (connectedSatelliteText) {
-                    satellites.forEach(sat => {
-                        if (sat.textContent === connectedSatelliteText) {
-                            if (connectedSatelliteText === correctSatelliteText) {
-                                sat.classList.add('connected');
-                                correct++;
-                            } else {
-                                sat.classList.add('incorrect');
-                            }
-                        }
-                    });
-                }
-            }
-            
-            document.getElementById('score-value').textContent = `${correct}/15`;
-            drawConnections();
-            
-            if (correct === 15) {
-                setTimeout(() => {
-                    const message = document.createElement('div');
-                    message.textContent = '🎉 PERFEITO! TODOS ACERTOS!';
-                    message.style.cssText = `
-                        position: fixed;
-                        top: 50%;
-                        left: 50%;
-                        transform: translate(-50%, -50%);
-                        background: linear-gradient(135deg, #00ff88, #00cc66);
-                        color: #0a0e27;
-                        padding: 2rem 3rem;
-                        border-radius: 20px;
-                        font-size: 1.8rem;
-                        font-weight: 900;
-                        box-shadow: 0 0 40px #00ff88;
-                        z-index: 10000;
-                        font-family: 'Orbitron', sans-serif;
-                        letter-spacing: 2px;
-                        border: 3px solid #00ff88;
-                    `;
-                    document.body.appendChild(message);
-                    
-                    setTimeout(() => {
-                        message.remove();
-                    }, 3000);
-                }, 300);
-            }
         }
 
         if (window.elementSdk) {
@@ -1311,9 +1524,12 @@
             initGame();
             initChatbot();
             onConfigChange(window.elementSdk ? window.elementSdk.config : defaultConfig);
+            
+            // Conectar botão de restart
+            document.getElementById('restart-button').addEventListener('click', restartGame);
         });
 
         window.addEventListener('resize', drawConnections);
     </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a56b2fbb7048bf6',t:'MTc2NDI5OTcwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a75f388f4d364b4',t:'MTc2NDYyNzQxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
